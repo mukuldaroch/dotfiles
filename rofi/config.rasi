@@ -13,14 +13,14 @@ configuration {
     me-select-entry:            "";
     me-accept-entry:            "MousePrimary";
     window-format:              "{w} · {c} · {t}";
-    
+
 }
 
 /* ---- Load font ---- */
 @import "~/.config/rofi/settings/rofi-font.rasi"
 
 /* ---- Load colors ---- */
-@theme "~/.config/rofi/colors.rasi"
+@theme "~/.config/rofi/settings/colors.rasi"
 
 /* ---- Load border width ---- */
 @import "~/.config/rofi/settings/rofi-border.rasi"

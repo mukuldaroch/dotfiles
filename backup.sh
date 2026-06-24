@@ -1,18 +1,18 @@
 #!/bin/bash
 
 backup_directory() {
-    local SOURCE_DIR="$1"
-    local DEST_DIR="$2"
+	local SOURCE_DIR="$1"
+	local DEST_DIR="$2"
 
-    mkdir -p "$DEST_DIR"
+	mkdir -p "$DEST_DIR"
 
-    rsync -a \
-        --delete \
-        --no-motd \
-        --out-format='%n' \
-        "$SOURCE_DIR" "$DEST_DIR"
+	rsync -a \
+		--delete \
+		--no-motd \
+		--out-format='%n' \
+		"$SOURCE_DIR" "$DEST_DIR"
 
-    echo "Backup synced for $SOURCE_DIR"
+	echo "Backup synced for $SOURCE_DIR"
 }
 
 backup_directory "$HOME/.config/waybar/" "$HOME/backup/waybar/"
@@ -28,6 +28,7 @@ backup_directory "$HOME/.config/rofi/" "$HOME/backup/rofi/"
 backup_directory "$HOME/.config/tmux/" "$HOME/backup/tmux/"
 backup_directory "$HOME/.config/wlogout/" "$HOME/backup/wlogout/"
 backup_directory "$HOME/.config/dunst/" "$HOME/backup/dunst/"
+backup_directory "$HOME/Documents/bruno/" "$HOME/backup/bruno/"
 
 echo ""
 echo "All backups fully synchronized."

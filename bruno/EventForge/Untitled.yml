@@ -1,0 +1,24 @@
+info:
+  name: Untitled
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/realms/event-service/protocol/openid-connect/token
+  body:
+    type: form-urlencoded
+    data:
+      - name: client_id
+        value: event-api
+      - name: client_secret
+        value: g1Js0gl1dbyaxwacTVJiSQSMDIULQjgp
+      - name: grant_type
+        value: client_credentials
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

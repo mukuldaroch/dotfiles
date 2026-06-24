@@ -1,0 +1,33 @@
+info:
+  name: Untitled 1
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:8085/booking
+  body:
+    type: json
+    data: |-
+      {
+          "eventId": "e076518b-76fb-4e92-934f-1616b3e73afa",
+          "items": [
+            {
+              "ticketTypeId": "76f87518-5b3d-457a-97f2-3403dbee1860",
+              "quantity": 1
+            },
+            {
+              "ticketTypeId": "494846a2-72ae-41ed-acf0-a1537fad7f6f",
+              "quantity": 2
+            }
+          ]
+        }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJ5MTZwZ3k0ZkVabGJpVWJKRTNYRGl2VnB3TnhxVVhwVmtoQUtpSVFiSVk4In0.eyJleHAiOjE3ODE3MTg0NDAsImlhdCI6MTc4MTcxODE0MCwianRpIjoidHJydGNjOmY1ZGE3YmNlLTA2NjEtMWNiZS0xY2M3LWYzYjU5NTdkNTU0MyIsImlzcyI6Imh0dHA6Ly9hdXRoLmxvY2FsOjgwODAvcmVhbG1zL2V2ZW50LXNlcnZpY2UiLCJhdWQiOlsicmVhbG0tbWFuYWdlbWVudCIsImFjY291bnQiXSwic3ViIjoiZDI5ZjJhNWUtYzk1My00NzI5LWFlOTktMjRlODU3YjVlYWRkIiwidHlwIjoiQmVhcmVyIiwiYXpwIjoiZXZlbnQtYXBpIiwiYWNyIjoiMSIsImFsbG93ZWQtb3JpZ2lucyI6WyIvKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsib2ZmbGluZV9hY2Nlc3MiLCJkZWZhdWx0LXJvbGVzLWV2ZW50LXNlcnZpY2UiLCJ1bWFfYXV0aG9yaXphdGlvbiJdfSwicmVzb3VyY2VfYWNjZXNzIjp7InJlYWxtLW1hbmFnZW1lbnQiOnsicm9sZXMiOlsidmlldy11c2VycyIsInZpZXctY2xpZW50cyIsInF1ZXJ5LWNsaWVudHMiLCJxdWVyeS1ncm91cHMiLCJxdWVyeS11c2VycyJdfSwiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJwcm9maWxlIGVtYWlsIiwiY2xpZW50SG9zdCI6IjE3Mi4yMy4wLjEiLCJlbWFpbF92ZXJpZmllZCI6ZmFsc2UsInByZWZlcnJlZF91c2VybmFtZSI6InNlcnZpY2UtYWNjb3VudC1ldmVudC1hcGkiLCJjbGllbnRBZGRyZXNzIjoiMTcyLjIzLjAuMSIsImNsaWVudF9pZCI6ImV2ZW50LWFwaSJ9.pysBg2QePFCkg5gNorthwY_igKGAGlfuJoMQr_d-_-BCOVopHiipmYxlPdMFRH2BSIFL3jHXiRtgbgE86aaacoJAtD_b6WNSfXWMNw9Yp6a8dtBx_0KV_1XQReOSVdR-BorwWDkxOPjT7Uyuh2MJ9RZQh_zPAOBkGXsNETj9BEWlrNwl6szB4H6x-PsoSgpmGeaeTteLxBs6ILYBZbKr55tTM6TVdmi0hwytVo0P8ZY9GCknP0QhWH5YEuYpNJWioVO7Ps42J-YV3GQwfE84D5PNCRqzOkNTita4ll_jcyoJCp2VZSI6hKC-ocvsXlDsqQc_bhWdWEjW8O_elk6CaQ
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -96,16 +96,13 @@ rm -f $generatedversions/blurred_wallpaper.png
 # Create blurred wallpaper (FAST + SAFE)
 # -----------------------------------------------------
 
-echo ":: Generating blurred wallpaper"
+cp "$used_wallpaper" "$HOME/.config/daroch/cache/current-wallpaper/currentwallpaper.png"
 
-pkill magick
+# echo ":: Generating blurred wallpaper"
 
-sleep 0.5
+# magick "$used_wallpaper" -filter Gaussian -resize 50% -define filter:sigma=2.5 -resize 200% "$blurredwallpaper"
 
-# magick "$used_wallpaper" -blur "$blur" "$blurredwallpaper"
-magick "$used_wallpaper" -filter Gaussian -resize 50% -define filter:sigma=2.5 -resize 200% "$blurredwallpaper"
-
-echo ":: Blurred with sigma 1.2"
+# echo ":: Blurred with sigma 1.2"
 
 # -----------------------------------------------------
 # Create rasi file

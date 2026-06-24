@@ -1,33 +1,23 @@
-/* ---- Configuration ---- */
-configuration {
-    modi:                       "drun,filebrowser,window,run";
-    font:                       "Fira Sans 11";
-    show-icons:                 true;
-    icon-theme:                 "Tela-circle-dracula";
-    display-drun:                " ";
-    display-run:                 " ";
-    display-filebrowser:         " ";
-    display-window:              " ";
-	drun-display-format:        "{name}";
-    hover-select:               false;
-    scroll-method:              1;
-    me-select-entry:            "";
-    me-accept-entry:            "MousePrimary";
-    window-format:              "{w} · {c} · {t}";
-    
-}
-
 /* ---- Load font ---- */
 @import "~/.config/rofi/settings/rofi-font.rasi"
 
 /* ---- Load colors ---- */
-@theme "~/.config/rofi/colors.rasi"
+@theme "~/.config/rofi/settings/colors.rasi"
 
 /* ---- Load border width ---- */
 @import "~/.config/rofi/settings/rofi-border.rasi"
 
 /* ---- Load border radius ---- */
 @import "~/.config/rofi/settings/rofi-border-radius.rasi"
+
+configuration {
+    kb-row-up: "Up,Control+k,Shift+Tab,Shift+ISO_Left_Tab";
+    kb-row-down: "Down,Control+j";
+    kb-accept-entry: "Control+m,Return,KP_Enter";
+    terminal: "mate-terminal";
+    kb-remove-to-eol: "Control+Shift+e";
+    kb-remove-char-back: "BackSpace";
+}
 
 /* ---- Map colors ---- */
 * {
@@ -38,21 +28,15 @@ configuration {
 
 // Main //
 window {
-    width:                        25em;
-    x-offset:                     0em;
+    width:                        19em;
+    height:                        26em;
+    x-offset:                     -2em;
     y-offset:                     2em;
-    spacing:                      0em;
-    padding:                      0em;
-    margin:                       0px; 
     color:                        #FFFFFF;
     border:                       @border-width;
     border-color:                 @color11;
-    cursor:                       "default";
-    transparency:                 "real";
-    location:                     north;
-    anchor:                       north;
-    fullscreen:                   false;
-    enabled:                      true;
+    location:                     northeast;
+    anchor:                       northeast;
     border-radius:                @border-radius;
     background-color:             transparent;
 }
@@ -64,7 +48,6 @@ mainbox {
     orientation:                 horizontal;
     children:                    [ "listbox" ];
     background-color:            transparent;
-    background-image:            @current-image;
 }
 
 /* ---- Imagebox ---- */

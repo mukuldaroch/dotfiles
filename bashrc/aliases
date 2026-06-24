@@ -48,6 +48,55 @@ alias gcredential="git config credential.helper store"
 # -----------------------------------------------------
 # System
 # -----------------------------------------------------
+vol() {
+    # No arg → show current volume
+    if [ -z "$1" ]; then
+        wpctl get-volume @DEFAULT_AUDIO_SINK@
+        return
+    fi
+
+    # Mute toggle
+    if [ "$1" = "m" ]; then
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+        wpctl get-volume @DEFAULT_AUDIO_SINK@
+        return
+    fi
+
+    # Validate number (0–100, int or float)
+    if ! [[ "$1" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+        echo "Usage: vol <0–100 | float> | mute"
+        return 1
+    fi
+
+    # Split parts
+    int=${1%.*}
+    dec=${1#*.}
+
+    # If no decimal part
+    if [ "$int" = "$1" ]; then
+        dec=""
+    fi
+
+    # Range check
+    if [ "$int" -gt 100 ]; then
+        echo "Nope. Max is 100%."
+        return 1
+    fi
+
+    # Build 0.x format safely
+    if [ "$int" -eq 100 ]; then
+        vol="1.0"
+    else
+        if [ -n "$dec" ]; then
+            vol="0.${int}${dec}"
+        else
+            vol="0.${int}"
+        fi
+    fi
+
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ "$vol"
+    wpctl get-volume @DEFAULT_AUDIO_SINK@
+}
 
 # -----------------------------------------------------
 # Music
@@ -60,7 +109,7 @@ alias pause='echo "{ \"command\": [\"set_property\", \"pause\", true] }" | socat
 alias play='echo "{ \"command\": [\"set_property\", \"pause\", false] }" | socat - /tmp/mpvsocket | jq'
 
 # Volume (usage: vol 50)
-vol() {
+volm() {
     echo '{ "command": ["set_property", "volume", '"$1"'] }' | socat - /tmp/mpvsocket |jq
 }
 getvol(){
