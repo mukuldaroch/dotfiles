@@ -1,0 +1,34 @@
+[
+    {
+        "key": "general:col.active_border",
+        "value": "rgb(1c71d8)"
+    },
+    {
+        "key": "general:border_size",
+        "value": 1
+    },
+    {
+        "key": "general:gaps_in",
+        "value": 5
+    },
+    {
+        "key": "general:gaps_out",
+        "value": 0
+    },
+    {
+        "key": "general:col.inactive_border",
+        "value": "rgb(000000)"
+    },
+    {
+        "key": "animations:enabled",
+        "value": false
+    },
+    {
+        "key": "animations:first_launch_animation",
+        "value": true
+    },
+    {
+        "key": "decoration:inactive_opacity",
+        "value": 1.0
+    }
+]

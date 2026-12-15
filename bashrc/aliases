@@ -11,7 +11,7 @@ alias disk='dysk'
 # Bluetooth
 # -----------------------------------------------------
 alias bl='bluetoothctl'
-alias blc="bluetoothctl <<< 'connect 84:0F:2A:DB:2D:0E'"
+alias blc="bluetoothctl <<< 'connect 9C:DE:F0:B5:A4:25'"
 # -----------------------------------------------------
 alias vimt='cd ~/.config/tmux && nvim tmux.conf'
 alias vimta='nvim ~/.taskrc'
@@ -29,7 +29,6 @@ alias lt='eza -a --tree --level=1 --icons=always'
 alias shutdown='systemctl poweroff'
 alias v='$EDITOR'
 alias vim='$EDITOR'
-alias t="taskwarrior-tui"
 
 # -----------------------------------------------------
 # Git

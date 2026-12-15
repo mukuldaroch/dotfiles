@@ -21,6 +21,7 @@ backup_directory "$HOME/.config/kitty/" "$HOME/backup/kitty/"
 backup_directory "$HOME/.config/nvim/" "$HOME/backup/nvim/"
 backup_directory "$HOME/.config/yazi/" "$HOME/backup/yazi/"
 backup_directory "$HOME/.config/bashrc/" "$HOME/backup/bashrc/"
+backup_directory "$HOME/.config/daroch/" "$HOME/backup/daroch/"
 
 backup_directory "$HOME/.config/lazygit/" "$HOME/backup/lazygit/"
 backup_directory "$HOME/.config/ohmyposh/" "$HOME/backup/ohmyposh/"

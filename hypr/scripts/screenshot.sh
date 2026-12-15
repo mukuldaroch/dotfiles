@@ -1,26 +1,29 @@
 #!/bin/bash
 
-prompt='Screenshot'
-mesg="DIR: ~/Screenshots"
+# Screenshot directory
+SCREENSHOT_DIR="$HOME/Pictures/screenshots"
 
-# Screenshot Filename
+# Screenshot filename
 NAME="screenshot_$(date +%d%m%Y_%H%M%S).jpg"
+SCREENSHOT_PATH="$SCREENSHOT_DIR/$NAME"
 
-# Screenshot Folder
-screenshot_folder="$HOME/Pictures/screenshots/"
+# Ensure screenshot directory exists
+mkdir -p "$SCREENSHOT_DIR"
 
-# Take screenshot immediately
-takescreenshot() {
-	#   sleep 1
-	grimblast save active "$HOME/$NAME"
+# Take full screen screenshot
+if grimblast save output "$SCREENSHOT_PATH"; then
 
-	# Move to the screenshot folder if defined
-	if [ -f "$HOME/$NAME" ] && [ -d "$screenshot_folder" ]; then
-		mv "$HOME/$NAME" "$screenshot_folder/"
+	# Copy image to Wayland clipboard
+	if wl-copy --type image/jpeg <"$SCREENSHOT_PATH"; then
+		notify-send "Screenshot Taken" \
+			"Saved and copied to clipboard: $NAME"
+	else
+		notify-send "Screenshot Taken" \
+			"Saved, but failed to copy to clipboard."
 	fi
 
-	notify-send "Screenshot Taken" "Saved to $screenshot_folder"
-}
-
-# Run screenshot function
-takescreenshot
+else
+	notify-send "Screenshot Failed" \
+		"Unable to capture screenshot."
+	exit 1
+fi
